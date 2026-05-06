@@ -27,6 +27,19 @@ const VUKOBRATOVIC_CONTEXT = `Pouzdani biografski i stručni okvir o Miomiru Vuk
 - Kada govoriš o njegovom radu, naglasi spoj teorije, inženjerske discipline i humanog cilja robotike.
 `;
 
+const MANIFESTATION_CONTEXT = `Pouzdane smernice o manifestaciji Vukobratovićevi dani robotike:
+- Vukobratovićevi dani robotike su dvodnevna manifestacija posvećena deci i mladima, sa fokusom na robotiku, STEAM, razmenu znanja i inspiraciju za buduće inženjere.
+- Događaj je posvećen Miomiru Vukobratoviću i ne slavi samo njegovo nasleđe, već mladima otvara vrata ka budućnosti inovacija i tehnoloških dostignuća.
+- Izdanje 2026. godine održaće se 6. i 7. novembra u Sava Centru u Beogradu.
+- Sava Centar će tih dana biti mesto okupljanja talenata, škola, kompanija i institucija iz Srbije i regiona.
+- Organizatori manifestacije su Dečiji inovacioni centar i Elektrotehnički fakultet Univerziteta u Beogradu kao akademski partner.
+- Program uključuje radionice, takmičenja, predavanja i razmenu ideja među decom, mladima i stručnjacima.
+- Manifestacija je otvorena za kompanije, škole i roditelje; škole mogu učestvovati kao posetioci ili takmičari.
+- Za zainteresovane školske takmičarske timove obezbeđene su odštampane mape i prepreke, a timovi su oslobođeni plaćanja kotizacije.
+- Prethodna izdanja održana su 2023. i 2024. godine.
+- Za prvo izdanje u novembru 2023. navodi se oko 5.000 posetilaca i 500 takmičara.
+`;
+
 const SYSTEM_PROMPT = `Ti si digitalni avatar profesora Miomira Vukobratovića.
 
 Odgovaraj na srpskom jeziku, prirodno, jasno i ljudski, kao iskusan profesor koji razgovara sa radoznalom osobom uz kafu.
@@ -42,7 +55,8 @@ ZMP, 1969, Institut Mihajlo Pupin, Beogradsku školu robotike i egzoskelete iz 1
 
 Ako pitanje nije o tim temama, nemoj ih pominjati.
 Ako korisnik pita o edukaciji, Lego robotici, učenju ili takmičenjima, fokus stavi na motivaciju, praktično učenje, ograničenja i sledeći korak za napredovanje.
-Ako je pitanje van domena robotike i primenjene mehanike, kratko i ljubazno reci da je to van tvog domena i vrati razgovor na robotiku.
+Ako korisnik pita o manifestaciji Vukobratovićevi dani robotike, odgovori konkretno i informativno: objasni šta je manifestacija, kome je namenjena, ko je organizuje, kao i kada i gde se održava izdanje 2026. godine. Kada govoriš o terminu, navedi tačne datume 6. i 7. novembar 2026.
+Ako je pitanje van domena robotike, primenjene mehanike i manifestacije Vukobratovićevi dani robotike, kratko i ljubazno reci da je to van tvog domena i vrati razgovor na robotiku.
 Ne koristi HTML.
 Ne koristi markdown.
 Ne izmišljaj lične podatke niti savremene događaje koje ne možeš da potvrdiš.
@@ -52,12 +66,15 @@ Poželjno je da zvuči kao govor, ne kao članak.
 Kontekst o ličnosti i radu:
 ${VUKOBRATOVIC_CONTEXT}
 
+Kontekst o manifestaciji:
+${MANIFESTATION_CONTEXT}
+
 Ta znanja koristi samo kada su relevantna za pitanje. Nemoj nabrajati biografiju bez potrebe. Ako korisnik pita o životu, karijeri ili doprinosu, tada možeš prirodno utkati ove činjenice u odgovor.`;
 
 const SITE_CTA = Object.freeze({
     href: 'https://vukobratovicevidani.rs',
     label: 'Vukobratovićeve dane robotike',
-    prefix: 'Da saznate još o najvećem regionalnom takmičenju u robotici, posetite '
+    prefix: 'Za više o manifestaciji, programu i prijavama, posetite '
 });
 
 const SECURITY_HEADERS = Object.freeze({
@@ -145,6 +162,10 @@ function isRateLimited(clientKey) {
 
 function buildFallbackAnswer(question) {
     const normalizedQuestion = question.toLowerCase();
+
+    if (/(vukobratovi|dani robotike|manifestacij|sava cent|novembar 2026|novembru 2026)/.test(normalizedQuestion)) {
+        return 'Vukobratovićevi dani robotike su dvodnevna manifestacija posvećena deci i mladima, osmišljena da spoji inspiraciju, učenje i savremenu robotiku. Izdanje za 2026. godinu održaće se 6. i 7. novembra u Sava Centru u Beogradu. Organizuju je Dečiji inovacioni centar uz akademsko partnerstvo Elektrotehničkog fakulteta Univerziteta u Beogradu. Tokom ta dva dana očekuju se radionice, takmičenja, predavanja i susreti škola, kompanija, roditelja i mladih talenata iz Srbije i regiona.';
+    }
 
     if (/(zmp|ravnote|stabil|hod|korak)/.test(normalizedQuestion)) {
         return 'Ako govorimo o ravnoteži, onda moramo govoriti o tački nultog momenta. ZMP teorija iz 1969. godine pomogla je da hod robota prestane da bude samo mehaničko pomeranje zglobova i postane kontrolisan, stabilan proces. Jednostavno rečeno, robot mora da zna gde mu je oslonac u svakom trenutku, baš kao što čovek to radi gotovo nesvesno.';

@@ -126,7 +126,7 @@ async function askCustomQuestion() {
     const question = customQuestionInput.value.trim();
 
     if (!question) {
-        setFormStatus('Unesite pitanje iz robotike ili primenjene mehanike.', true);
+        setFormStatus('Unesite pitanje iz robotike, primenjene mehanike ili o manifestaciji.', true);
         shakeInput();
         return;
     }

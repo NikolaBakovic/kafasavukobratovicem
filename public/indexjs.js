@@ -1,5 +1,10 @@
 const questionsAndAnswers = [
     {
+        q: 'Šta su Vukobratovićevi dani robotike i kada se održavaju 2026?',
+        a: 'To je mesto gde budućnost počinje za decu i mlade koji ulaze u svet robotike. Vukobratovićevi dani robotike 2026 održaće se 6. i 7. novembra u Sava Centru u Beogradu. Manifestacija okuplja škole, kompanije, roditelje i mlade talente kroz radionice, takmičenja i predavanja, a organizuju je Dečiji inovacioni centar uz akademsko partnerstvo Elektrotehničkog fakulteta Univerziteta u Beogradu.',
+        cta: window.KafaApp.SITE_CTA
+    },
+    {
         q: 'Kakva će biti budućnost sveta, Miomire?',
         a: 'Ja mogu da vam ponudim samo povratak u budućnost. Roboti su počeli da hodaju još 1969. godine u mojoj beogradskoj laboratoriji, a najveće promene tek dolaze kada mehanika, upravljanje i programiranje zaista počnu da rade kao jedna celina.'
     },

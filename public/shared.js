@@ -2,7 +2,7 @@
     const SITE_CTA = Object.freeze({
         href: 'https://vukobratovicevidani.rs',
         label: 'Vukobratovićeve dane robotike',
-        prefix: 'Da saznate još o najvećem regionalnom takmičenju u robotici, posetite '
+        prefix: 'Za više o manifestaciji, programu i prijavama, posetite '
     });
 
     const PLACEHOLDER_IMAGE = 'placeholder.svg';
