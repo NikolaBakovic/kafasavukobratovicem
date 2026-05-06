@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interaktivna arhiva odgovora inspirisanih radom profesora Miomira Vukobratovića.">
+    <title>Kafa sa Vukobratovićem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container" aria-hidden="true"></div>
+
+    <main class="page-shell">
+        <header class="page-header">
+            <p class="eyebrow">Digitalna arhiva robotike</p>
+            <h1 class="page-title" id="page-title">Šta bi rekao profesor Vukobratović?</h1>
+            <p class="page-subtitle">Kratki odgovori, istorijski tragovi i mala doza beogradskog robotskog optimizma.</p>
+        </header>
+
+        <section class="container" aria-labelledby="page-title">
+            <img
+                id="vukobratovic-img"
+                src="https://vukobratovicevidani.rs/wp-content/uploads/2024/08/cropped-favicon.png"
+                alt="Profesor Miomir Vukobratović"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+            >
+
+            <div id="question-area" aria-live="polite"></div>
+            <div id="answer-area" aria-live="polite"></div>
+            <div id="questions-list" aria-label="Predložena pitanja"></div>
+            <button id="back-to-questions" type="button">Nazad na pitanja</button>
+            <button id="custom-question-btn" type="button">Postavite svoje pitanje</button>
+        </section>
+    </main>
+
+    <script src="shared.js" defer></script>
+    <script src="indexjs.js" defer></script>
+</body>
+</html>

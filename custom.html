@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Postavite prilagođeno pitanje o robotici i nasleđu profesora Miomira Vukobratovića.">
+    <title>Kafa sa Vukobratovićem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars-container" aria-hidden="true"></div>
+
+    <main class="page-shell">
+        <header class="page-header">
+            <p class="eyebrow">Pitanje za profesora</p>
+            <h1 class="page-title" id="custom-page-title">Kafa sa Vukobratovićem</h1>
+            <p class="page-subtitle">Najbolje odgovara kada ga pitamo o robotici, ZMP teoriji, egzoskeletima i primenjenoj mehanici.</p>
+        </header>
+
+        <section class="container" aria-labelledby="custom-page-title">
+            <img
+                id="vukobratovic-img"
+                src="https://vukobratovicevidani.rs/wp-content/uploads/2024/08/cropped-favicon.png"
+                alt="Profesor Miomir Vukobratović"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+            >
+
+            <div id="question-area" aria-live="polite"></div>
+            <div id="answer-area" aria-live="polite"></div>
+
+            <section class="custom-question-form" id="custom-question-form" aria-labelledby="custom-form-title">
+                <h2 class="form-title" id="custom-form-title">Postavite svoje pitanje profesoru Vukobratoviću</h2>
+                <p class="form-copy">Kratko i konkretno pitanje daje najbolji odgovor.</p>
+                <label class="visually-hidden" for="custom-question">Unesite pitanje</label>
+                <textarea
+                    id="custom-question"
+                    placeholder="Upišite vaše pitanje ovde..."
+                    rows="4"
+                    maxlength="150"
+                    aria-describedby="custom-question-help question-counter"
+                ></textarea>
+                <div class="form-meta">
+                    <p id="custom-question-help" class="form-help">Do 150 karaktera. Fokus na robotiku daje najrelevantniji odgovor.</p>
+                    <p id="question-counter" class="question-counter" aria-live="polite">0 / 150</p>
+                </div>
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+                <button id="submit-question" type="button">Pitaj profesora</button>
+            </section>
+
+            <section class="suggestions-panel" aria-labelledby="suggestions-title">
+                <h2 id="suggestions-title" class="suggestions-title">Ako vam treba inspiracija</h2>
+                <div id="questions-list" aria-label="Predlozi za pitanja"></div>
+            </section>
+
+            <button id="back-to-questions" type="button">Nazad na pitanja</button>
+        </section>
+    </main>
+
+    <script src="shared.js" defer></script>
+    <script src="customjs.js" defer></script>
+</body>
+</html>

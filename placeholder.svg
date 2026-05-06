@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Profesor Miomir Vukobratović</title>
+  <desc id="desc">Ilustrovani rezervni avatar za profesora Miomira Vukobratovića.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12345d" />
+      <stop offset="100%" stop-color="#04111f" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#bg)" />
+  <circle cx="120" cy="95" r="42" fill="#6ed8d6" fill-opacity="0.9" />
+  <path d="M60 188c18-28 42-42 60-42s42 14 60 42" fill="#6ed8d6" fill-opacity="0.9" />
+  <text x="120" y="218" fill="#e8f1ff" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle">MV</text>
+</svg>
