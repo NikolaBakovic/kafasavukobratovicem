@@ -67,7 +67,7 @@ body {
 .page-shell {
     position: relative;
     z-index: 1;
-    width: min(100%, 980px);
+    width: min(100%, 1120px);
     margin: 0 auto;
     padding: 56px 20px 72px;
 }
@@ -102,7 +102,7 @@ body {
 }
 
 .container {
-    width: min(100%, 820px);
+    width: min(100%, 940px);
     margin: 0 auto;
     padding: clamp(24px, 4vw, 36px);
     border-radius: var(--radius-lg);
@@ -112,6 +112,12 @@ body {
         var(--surface);
     box-shadow: var(--shadow);
     backdrop-filter: blur(18px);
+}
+
+.page-home .container,
+.page-custom .container {
+    display: flex;
+    flex-direction: column;
 }
 
 #vukobratovic-img {
@@ -342,7 +348,7 @@ body {
     background-color: rgba(14, 35, 61, 0.92);
     color: var(--text-primary);
     font: inherit;
-    resize: vertical;
+    resize: none;
 }
 
 #custom-question::placeholder {
@@ -388,6 +394,162 @@ textarea:focus-visible {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+.page-custom .page-header {
+    margin-bottom: 18px;
+}
+
+.page-custom .page-title {
+    font-size: clamp(2rem, 4.2vw, 3rem);
+}
+
+.page-custom .page-subtitle {
+    max-width: 580px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.page-custom .container {
+    max-width: 880px;
+    padding-top: 22px;
+    padding-bottom: 24px;
+}
+
+.page-custom #vukobratovic-img {
+    width: 132px;
+    height: 132px;
+    margin-bottom: 18px;
+}
+
+.page-custom .custom-question-form {
+    margin-top: 0;
+    padding: 18px;
+}
+
+.page-custom .form-title {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.page-custom .form-copy {
+    font-size: 0.95rem;
+}
+
+.page-custom #custom-question {
+    min-height: 116px;
+    margin-top: 14px;
+    padding: 14px;
+}
+
+.page-custom .form-meta {
+    margin-top: 10px;
+}
+
+.page-custom .form-status {
+    min-height: 1.2rem;
+    margin-top: 10px;
+}
+
+@media (min-width: 1024px) and (min-height: 720px) and (orientation: landscape) {
+    body.page-home,
+    body.page-custom {
+        min-height: 100svh;
+    }
+
+    .page-home .page-shell,
+    .page-custom .page-shell {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 24px 20px 28px;
+    }
+
+    .page-home .page-header,
+    .page-custom .page-header {
+        margin-bottom: 14px;
+    }
+
+    .page-home .page-title {
+        font-size: clamp(2.3rem, 3.4vw, 3.35rem);
+        line-height: 1.04;
+    }
+
+    .page-home .page-subtitle,
+    .page-custom .page-subtitle {
+        margin-top: 10px;
+        font-size: 1.02rem;
+        line-height: 1.6;
+    }
+
+    .page-home .container,
+    .page-custom .container {
+        padding: 22px 28px 24px;
+    }
+
+    .page-home #vukobratovic-img {
+        width: 136px;
+        height: 136px;
+        margin-bottom: 16px;
+    }
+
+    .page-home #questions-list {
+        gap: 10px;
+        margin-top: 2px;
+    }
+
+    .page-home #questions-list button {
+        min-height: 68px;
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+
+    .page-home #custom-question-btn,
+    .page-home #back-to-questions,
+    .page-home #submit-question,
+    .page-custom #back-to-questions,
+    .page-custom #submit-question {
+        margin-top: 18px;
+        padding: 11px 20px;
+    }
+
+    .page-custom .page-header {
+        margin-bottom: 12px;
+    }
+
+    .page-custom #vukobratovic-img {
+        width: 124px;
+        height: 124px;
+        margin-bottom: 14px;
+    }
+
+    .page-custom .custom-question-form {
+        padding: 18px 20px;
+    }
+
+    .page-custom #custom-question {
+        min-height: 104px;
+    }
+}
+
+@media (min-width: 1440px) and (min-height: 900px) and (orientation: landscape) {
+    .page-home .page-shell,
+    .page-custom .page-shell {
+        width: min(100%, 1180px);
+    }
+
+    .page-home .container {
+        width: min(100%, 980px);
+    }
+
+    .page-custom .container {
+        width: min(100%, 920px);
+    }
+
+    .page-home #questions-list button {
+        min-height: 72px;
+    }
 }
 
 @media (max-width: 720px) {
