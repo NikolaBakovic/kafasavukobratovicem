@@ -11,21 +11,23 @@
     <div class="stars-container" aria-hidden="true"></div>
 
     <main class="page-shell">
-        <header class="page-header">
-            <p class="eyebrow">Digitalna arhiva robotike</p>
-            <h1 class="page-title" id="page-title">Šta bi rekao profesor Vukobratović?</h1>
-            <p class="page-subtitle">Kratki odgovori, istorijski tragovi i mala doza beogradskog robotskog optimizma.</p>
-        </header>
-
-        <section class="container" aria-labelledby="page-title">
+        <header class="page-header page-header-home">
             <img
                 id="vukobratovic-img"
+                class="hero-avatar"
                 src="https://vukobratovicevidani.rs/wp-content/uploads/2024/08/cropped-favicon.png"
                 alt="Profesor Miomir Vukobratović"
                 loading="lazy"
                 referrerpolicy="no-referrer"
             >
+            <div class="page-copy">
+                <h1 class="page-title" id="page-title">Na kafi sa Vukobratovićem</h1>
+                <p class="page-subtitle">Ovo je digitalni avatar profesora Miomira Vukobratovića, osmišljen da kroz pitanja i odgovore približi njegov rad, ideje i pogled na robotiku.</p>
+                <p class="avatar-disclaimer">Interaktivno iskustvo je inspirisano njegovim nasleđem i namenjeno je edukaciji, istraživanju i razgovoru o robotici.</p>
+            </div>
+        </header>
 
+        <section class="container" aria-labelledby="page-title">
             <div id="question-area" aria-live="polite"></div>
             <div id="answer-area" aria-live="polite"></div>
             <div id="questions-list" aria-label="Predložena pitanja"></div>
